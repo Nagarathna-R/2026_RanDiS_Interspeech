@@ -1,0 +1,30 @@
+DEVICE: 'cuda'
+
+asr_model_path: "nvidia/parakeet-tdt-0.6b-v2"
+
+TRAIN_BS: 32
+DEV_BS: 16
+TEST_BS: 8
+
+EPOCHS: 50
+learning_rate: 0.0001
+
+confid_model: 'lstm'
+input_dim: 4096  
+hidden_dim: 512
+
+loss: 'shrinkage'
+shrinkage_loss_a: 2.0
+shrinkage_loss_c: 0.5
+
+alpha: 0.5
+
+audio_root: 'LibriSpeech_'
+train_dataset: 'librispeech_train.tsv'
+dev_dataset: 'librispeech_dev.tsv'
+test_dataset_libri: 'librispeech_test.tsv'
+nptel_pure_set_corrected_test: 'nptel_pure_set_corrected.tsv'
+svarah_dataset: 'svarah_test.tsv'
+
+best_loss_checkpoint: 'libri_best.pth'
+checkpoint: 'libri_latest.pth'

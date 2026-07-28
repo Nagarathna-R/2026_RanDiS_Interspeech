@@ -1,0 +1,50 @@
+DEVICE: 'cuda'
+
+asr_model_path: "canary-1b-flash.nemo"
+
+TRAIN_BS: 4
+DEV_BS: 4
+TEST_BS: 8
+
+feature_output_dir_binary: extracted_features
+OFFLINE_TRAIN_BS: 32
+OFFLINE_DEV_BS: 64
+
+EPOCHS: 50
+learning_rate: 0.0001
+
+confid_model: 'fc' 
+input_dim: 3072    
+hidden_dim: 256     
+
+loss: 'shrinkage'     
+shrinkage_loss_a: 2.0  
+shrinkage_loss_c: 0.5  
+
+weight_decay: 0.0001            
+dropout: 0.3                 
+feature_noise_std: 0.05      
+label_smoothing: 0.15        
+mixup_alpha: 0.2              
+gradient_clip_max_norm: 0.5 
+early_stopping_patience: 10   
+
+lr_scheduler_factor: 0.5
+lr_scheduler_patience: 5
+min_lr: 0.000001
+
+audio_root: 'LibriSpeech'
+train_dataset: 'librispeech_train.tsv'
+dev_dataset: 'librispeech_dev.tsv'
+test_dataset: 'librispeech_test.tsv'
+# test_cv_dataset: 'LibriSpeech_/svarah_test.tsv'
+
+# Additional test datasets
+test_svarah_dataset: 'svarah_test.tsv'
+test_nptel_dataset: 'nptel_pure_set_corrected.tsv'
+
+best_loss_checkpoint: 'libri_best.pth'
+checkpoint: 'libri_latest.pth'
+
+log_file: 'training_log.txt'
+test_log_file: 'test_log.txt'
